@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { AdsterraPopunder } from "@/components/ads/AdsterraPopunder";
+import { AdsterraSocialBar } from "@/components/ads/AdsterraSocialBar";
 import { JsonLd } from "@/components/JsonLd";
 import { getSiteName, getSiteUrl, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
@@ -46,6 +48,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </div>
         <JsonLd data={websiteJsonLd()} />
         {children}
+        <AdsterraPopunder />
+        <AdsterraSocialBar />
       </body>
     </html>
   );

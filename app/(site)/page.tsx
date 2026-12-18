@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AdsterraBanner320x50 } from "@/components/ads/AdsterraBanner320x50";
+import { AdsterraNativeBanner } from "@/components/ads/AdsterraNativeBanner";
 import { CatalogSection } from "@/components/CatalogSection";
 import { CategoryIcon, Icon } from "@/components/Icons";
 import { getCategories, getApps, getCatalogStats, getCategoryBySlug, getFeaturedApps } from "@/lib/queries";
@@ -107,6 +109,11 @@ export default async function HomePage({ searchParams }: { searchParams: PageSea
           </div>
         </div>
       </section>
+
+      <div className="container-page">
+        <AdsterraBanner320x50 />
+        <AdsterraNativeBanner />
+      </div>
 
       <CatalogSection
         categories={categories}
