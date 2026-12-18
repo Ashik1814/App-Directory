@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192" role="img" aria-label="BeatLab icon">
+  <defs>
+    <linearGradient id="g" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#fb923c"/>
+      <stop offset="1" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="well" cx="0.5" cy="0.42" r="0.72">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.18"/>
+    </radialGradient>
+  </defs>
+  <rect width="192" height="192" rx="52" fill="url(#g)"/>
+  <rect x="8" y="8" width="176" height="176" rx="46" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
+  <rect width="192" height="192" rx="52" fill="url(#well)"/>
+  <rect width="192" height="96" rx="52" fill="url(#sheen)"/>
+  <circle cx="164" cy="30" r="7" fill="#ffffff" opacity="0.4"/>
+  <circle cx="26" cy="162" r="5" fill="#ffffff" opacity="0.28"/>
+  <text x="96" y="98" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="58" fill="#ffffff" fill-opacity="0.96">BL</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 780" width="360" height="780" role="img" aria-label="EchoTune - Now playing screen">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#15223b"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="780" fill="url(#bg)"/>
+  <rect x="308" y="22" width="12" height="8" rx="2" fill="#cbd5e1"/>
+  <rect x="324" y="19" width="12" height="11" rx="2" fill="#cbd5e1"/>
+  <rect x="20" y="56" width="44" height="44" rx="12" fill="url(#tile)"/>
+  <text x="42" y="79" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#ffffff">ET</text>
+  <text x="76" y="74" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">EchoTune</text>
+  <text x="76" y="93" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#94a3b8">Now playing</text>
+  <text x="24" y="34" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#e2e8f0">9:41</text>
+  <rect x="70" y="168" width="220" height="220" rx="24" fill="url(#tile)"/><text x="180" y="284" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Track 01</text><rect x="90" y="416" width="180" height="9" rx="4.5" fill="#334155"/><rect x="90" y="416" width="93" height="9" rx="4.5" fill="#2dd4bf"/><text x="90" y="442" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#94a3b8">1:24</text><text x="270" y="442" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#94a3b8">3:48</text><circle cx="104" cy="500" r="22" fill="#334155"/><path d="M97 492 l14 8 -14 8 z" fill="#ffffff"/><circle cx="180" cy="500" r="30" fill="#2dd4bf"/><path d="M173 492 l14 8 -14 8 z" fill="#ffffff"/><circle cx="256" cy="500" r="22" fill="#334155"/><path d="M249 492 l14 8 -14 8 z" fill="#ffffff"/><text x="180" y="568" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#94a3b8">Equalizer: Bass boost</text><rect x="20" y="588" width="320" height="56" rx="14" fill="#111a2e" stroke="#1f2b44"/><rect x="32" y="598" width="36" height="36" rx="10" fill="#2dd4bf"/><rect x="80" y="602" width="147" height="9" rx="4.5" fill="#e2e8f0"/><rect x="80" y="619" width="103" height="8" rx="4" fill="#475569"/><circle cx="314" cy="616" r="14" fill="#2dd4bf"/><path d="M310 609 l10 7 -10 7 z" fill="#0b1220"/><rect x="20" y="656" width="320" height="56" rx="14" fill="#111a2e" stroke="#1f2b44"/><rect x="32" y="666" width="36" height="36" rx="10" fill="#0d9488"/><rect x="80" y="670" width="152" height="9" rx="4.5" fill="#e2e8f0"/><rect x="80" y="687" width="127" height="8" rx="4" fill="#475569"/><circle cx="314" cy="684" r="14" fill="#0d9488"/><path d="M310 677 l10 7 -10 7 z" fill="#0b1220"/>
+  <rect x="0" y="706" width="360" height="74" fill="#0f172a"/>
+  <line x1="0" y1="706" x2="360" y2="706" stroke="#1e293b"/>
+  <rect x="37" y="720" width="18" height="18" rx="5" fill="#2dd4bf"/><text x="46" y="756" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#f8fafc">Home</text><rect x="126" y="720" width="18" height="18" rx="5" fill="#475569"/><text x="135" y="756" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#94a3b8">Library</text><rect x="215" y="720" width="18" height="18" rx="5" fill="#475569"/><text x="224" y="756" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#94a3b8">Create</text><rect x="304" y="720" width="18" height="18" rx="5" fill="#475569"/><text x="313" y="756" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#94a3b8">Settings</text>
+</svg>

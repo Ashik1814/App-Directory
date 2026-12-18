@@ -1,0 +1,22 @@
+# dependencies
+node_modules
+
+# next.js build output
+.next
+out
+
+# local environment
+.env
+.env*.local
+
+# local Supabase CLI state
+supabase/.temp
+
+# local sqlite database (regenerate with `npm run db:migrate && npm run db:seed`)
+prisma/dev.db
+prisma/dev.db-journal
+
+# misc
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store

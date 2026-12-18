@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Category {
+  id        String @id @default(cuid())
+  name      String @unique
+  slug      String @unique
+  iconName  String?
+  apps      App[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([slug])
+}
+
+model App {
+  id                String       @id @default(cuid())
+  slug              String       @unique
+  name              String
+  seoTitle          String
+  metaDescription   String
+  developer         String
+  packageName       String?
+  version           String
+  fileSize          String
+  androidRequirement String
+  modLabel          String
+  isEditorsChoice   Boolean      @default(false)
+  isTopFeatured     Boolean      @default(false)
+  rating            Float        @default(4.5)
+  ratingCount       Int          @default(120)
+  downloadCount     Int          @default(0)
+  iconUrl           String
+  screenshotsJson   String
+  modFeaturesJson   String
+  description       String
+  changelog         String?
+  categoryId        String
+  category          Category     @relation(fields: [categoryId], references: [id])
+  versions          AppVersion[]
+  isPublished       Boolean      @default(true)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  @@index([slug])
+  @@index([categoryId])
+  @@index([isPublished, createdAt])
+  @@index([isPublished, downloadCount])
+  @@index([isPublished, rating])
+  @@index([isTopFeatured])
+}
+
+model AppVersion {
+  id                  String   @id @default(cuid())
+  appId               String
+  app                 App      @relation(fields: [appId], references: [id], onDelete: Cascade)
+  versionLabel        String
+  fileSize            String
+  architecture        String?
+  modInfo             String
+  externalDownloadUrl String
+  mirrorDownloadUrl   String?
+  isLatest            Boolean  @default(true)
+  releasedAt          DateTime @default(now())
+
+  @@index([appId])
+  @@index([appId, isLatest])
+}
