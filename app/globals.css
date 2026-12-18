@@ -180,3 +180,24 @@ body {
     @apply text-lg font-bold tracking-tight text-ink-50 sm:text-xl;
   }
 }
+
+/* Safari/iOS needs the prefixed property for the glass effect. */
+@supports (-webkit-backdrop-filter: blur(1px)) {
+  .card,
+  .glass,
+  .btn-secondary,
+  .btn-danger,
+  .btn-icon,
+  .input,
+  .alert,
+  .backdrop-blur-xl {
+    -webkit-backdrop-filter: blur(24px);
+  }
+  .card-flat,
+  .backdrop-blur-lg {
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .backdrop-blur-2xl {
+    -webkit-backdrop-filter: blur(40px);
+  }
+}

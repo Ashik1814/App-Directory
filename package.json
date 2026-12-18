@@ -39,6 +39,11 @@
   "prisma": {
     "seed": "tsx prisma/seed.ts"
   },
+  "browserslist": [
+    "defaults",
+    "Safari >= 15",
+    "iOS >= 15"
+  ],
   "overrides": {
     "postcss": "$postcss",
     "effect": "3.22.6",

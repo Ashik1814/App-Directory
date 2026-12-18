@@ -1,5 +1,6 @@
 import "server-only";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { CATALOG_CACHE_TAG } from "./catalog";
 
 type RevalidateOptions = {
   appSlugs?: Array<string | null>;
@@ -7,6 +8,7 @@ type RevalidateOptions = {
 };
 
 export function revalidateCatalog(options: RevalidateOptions = {}) {
+  revalidateTag(CATALOG_CACHE_TAG);
   revalidatePath("/", "layout");
   for (const path of ["/apps", "/categories", "/games", "/search", "/sitemap.xml", "/robots.txt"]) {
     revalidatePath(path);

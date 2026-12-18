@@ -2,6 +2,7 @@ import type { SortKey, ViewMode } from "./types";
 
 export const PAGE_SIZE = 12;
 export const ADMIN_PAGE_SIZE = 25;
+export const CATALOG_CACHE_TAG = "catalog";
 
 export const SORT_OPTIONS: ReadonlyArray<{ value: SortKey; label: string }> = [
   { value: "newest", label: "Newest" },

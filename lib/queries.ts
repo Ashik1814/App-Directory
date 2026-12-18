@@ -1,8 +1,9 @@
 import "server-only";
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { prisma } from "./prisma";
-import { ADMIN_PAGE_SIZE, containsFilter, PAGE_SIZE, parsePage, parseSort, parseView, paramString } from "./catalog";
+import { ADMIN_PAGE_SIZE, CATALOG_CACHE_TAG, containsFilter, PAGE_SIZE, parsePage, parseSort, parseView, paramString } from "./catalog";
 import { parseJsonArray, splitDescription } from "./utils";
 import type { AdminCategory, AppFormInitial, FeaturedApp, SortKey } from "./types";
 
@@ -47,9 +48,13 @@ const SORT_ORDER: Record<SortKey, Prisma.AppOrderByWithRelationInput[]> = {
   updated: [{ updatedAt: "desc" }],
 };
 
-export async function getCategories(): Promise<CategoryData[]> {
-  return prisma.category.findMany({ select: categorySelect, orderBy: { name: "asc" } });
-}
+const CATALOG_CACHE: { tags: string[]; revalidate: number } = { tags: [CATALOG_CACHE_TAG], revalidate: 300 };
+
+export const getCategories = unstable_cache(
+  async (): Promise<CategoryData[]> => prisma.category.findMany({ select: categorySelect, orderBy: { name: "asc" } }),
+  ["categories"],
+  CATALOG_CACHE
+);
 
 export async function getSafeCategories(): Promise<CategoryData[]> {
   try {
@@ -60,7 +65,7 @@ export async function getSafeCategories(): Promise<CategoryData[]> {
   }
 }
 
-export async function getFeaturedApps(limit = 10): Promise<FeaturedApp[]> {
+export const getFeaturedApps = unstable_cache(async (limit = 10): Promise<FeaturedApp[]> => {
   const rows = await prisma.app.findMany({
     where: { isPublished: true, isTopFeatured: true },
     orderBy: [{ downloadCount: "desc" }, { name: "asc" }],
@@ -75,7 +80,7 @@ export async function getFeaturedApps(limit = 10): Promise<FeaturedApp[]> {
     version: row.version,
     categoryName: row.category.name,
   }));
-}
+}, ["featured-apps"], CATALOG_CACHE);
 
 export type CatalogQuery = { sort: SortKey; page: number; category?: string | null; games?: boolean };
 
@@ -83,7 +88,7 @@ const GAME_CATEGORY_WHERE: Prisma.CategoryWhereInput = {
   OR: [{ slug: containsFilter("game") }, { name: containsFilter("Game") }],
 };
 
-export async function getApps({ sort, page, category, games = false }: CatalogQuery) {
+export const getApps = unstable_cache(async ({ sort, page, category, games = false }: CatalogQuery) => {
   const categoryWhere: Prisma.CategoryWhereInput | null = category ? { slug: category } : games ? GAME_CATEGORY_WHERE : null;
   const where: Prisma.AppWhereInput = {
     isPublished: true,
@@ -100,7 +105,7 @@ export async function getApps({ sort, page, category, games = false }: CatalogQu
     }),
   ]);
   return { apps, total, totalPages: Math.max(1, Math.ceil(total / PAGE_SIZE)) };
-}
+}, ["apps"], CATALOG_CACHE);
 
 export type AppDetail = NonNullable<Awaited<ReturnType<typeof getAppBySlug>>>;
 
@@ -143,7 +148,7 @@ const findCategoryBySlug = async (slug: string) =>
     include: { _count: { select: { apps: { where: { isPublished: true } } } } },
   });
 
-export const getCategoryBySlug = cache(findCategoryBySlug);
+export const getCategoryBySlug = unstable_cache(findCategoryBySlug, ["category-by-slug"], CATALOG_CACHE);
 
 export async function getCategoriesWithSampleApps(limit = 4) {
   const rows = await prisma.app.findMany({
@@ -168,22 +173,26 @@ export async function getCategoryApps(categoryId: string) {
   });
 }
 
-export async function getGamesApps() {
-  return prisma.app.findMany({
+export const getGamesApps = unstable_cache(async () =>
+  prisma.app.findMany({
     where: { isPublished: true, category: GAME_CATEGORY_WHERE },
     select: appCardSelect,
     orderBy: [{ downloadCount: "desc" }],
-  });
-}
+  }),
+  ["games-apps"],
+  CATALOG_CACHE
+);
 
-export async function getPublicCategoriesWithCounts() {
-  return prisma.category.findMany({
+export const getPublicCategoriesWithCounts = unstable_cache(async () =>
+  prisma.category.findMany({
     orderBy: { name: "asc" },
     include: { _count: { select: { apps: { where: { isPublished: true } } } } },
-  });
-}
+  }),
+  ["public-categories-with-counts"],
+  CATALOG_CACHE
+);
 
-export async function searchApps(query: string, limit = 48) {
+export const searchApps = unstable_cache(async (query: string, limit = 48) => {
   const q = query.trim();
   if (q.length < 1) return [];
   return prisma.app.findMany({
@@ -201,9 +210,9 @@ export async function searchApps(query: string, limit = 48) {
     orderBy: [{ ratingCount: "desc" }],
     take: limit,
   });
-}
+}, ["search-apps"], CATALOG_CACHE);
 
-export async function getCatalogStats() {
+export const getCatalogStats = unstable_cache(async () => {
   const [appCount, downloads, categoryCount] = await Promise.all([
     prisma.app.count({ where: { isPublished: true } }),
     prisma.app.aggregate({ where: { isPublished: true }, _sum: { downloadCount: true } }),
@@ -214,7 +223,7 @@ export async function getCatalogStats() {
     totalDownloads: downloads._sum.downloadCount ?? 0,
     categoryCount,
   };
-}
+}, ["catalog-stats"], CATALOG_CACHE);
 
 export type AdminAppListQuery = { q: string; page: number };
 
